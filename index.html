@@ -54,7 +54,6 @@
     -webkit-font-smoothing:antialiased;
   }
   [dir="rtl"] body,
-  [dir="rtl"] .eyebrow,
   [dir="rtl"] .brand,
   [dir="rtl"] .desc,
   [dir="rtl"] .status,
@@ -104,7 +103,7 @@
     padding:22px clamp(24px,4vw,44px);
   }
   .nav-logo{ display:flex; align-items:center; gap:12px; animation:fadeUp .7s ease both; text-decoration:none; color:inherit; cursor:pointer; }
-  .nav-logo img{ width:36px; height:36px; flex-shrink:0; }
+  .nav-logo img{ width:36px; height:36px; flex-shrink:0; filter:brightness(0) invert(1); }
   .nav-word{ display:flex; flex-direction:column; line-height:1.15; }
   .nav-word b{ font-family:var(--font-d); font-weight:700; font-size:17.5px; color:var(--white); }
   .nav-word b span{ color:var(--leaf); }
@@ -166,16 +165,6 @@
     padding:0 clamp(24px,4vw,48px);
   }
   .hero{ max-width:660px; text-align:start; }
-
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:9px;
-    font-family:var(--font-m); font-size:13px; letter-spacing:.04em;
-    padding:9px 18px; border-radius:999px;
-    background:rgba(160,210,190,.07); border:1px solid var(--line); color:var(--mist);
-    margin-bottom:28px;
-    animation:fadeUp .8s .1s ease both;
-  }
-  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--leaf); flex-shrink:0; }
 
   .brand-row{
     display:flex; align-items:center; gap:clamp(14px,2vw,26px);
@@ -259,7 +248,6 @@
     }
     .wrap{ padding:0 22px; }
     .hero{ max-width:100%; }
-    .eyebrow{ font-size:11px; padding:7px 13px; margin-bottom:16px; }
     .brand-row{ margin-bottom:16px; gap:12px; }
     .brand-mark{ width:44px; height:44px; }
     .brand{ font-size:42px; }
@@ -271,7 +259,7 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .bg-glow, .bg-pattern, .icon-btn, .menu-btn, .nav-logo, .eyebrow, .brand-row, .brand, .brand-mark::after, .desc, .status-badge, .digger .rig, .digger .dust circle{
+    .bg-glow, .bg-pattern, .icon-btn, .menu-btn, .nav-logo, .brand-row, .brand, .brand-mark::after, .desc, .status-badge, .digger .rig, .digger .dust circle{
       animation:none !important;
     }
   }
@@ -319,7 +307,6 @@
   <main>
     <div class="wrap">
       <div class="hero">
-        <div class="eyebrow"><span class="dot"></span><span id="eyebrowText">Saudi AgriFood Tech Alliance · Vision 2030</span></div>
         <div class="brand-row">
           <div class="brand-mark"><img src="assets/logo-mark.png" alt="SAFTA"></div>
           <div class="brand">SAFTA</div>
@@ -364,7 +351,6 @@
   var STRINGS = {
     en:{
       navSub:"Saudi AgriFood Tech Alliance",
-      eyebrow:"Saudi AgriFood Tech Alliance · Vision 2030",
       desc:"SAFTA is the <span class=\"hl\">Kingdom's national alliance</span> for <span class=\"hl\">agri-food technology</span> — connecting government, research institutions and industry to accelerate innovation, strengthen food security, and build a more sustainable agricultural future.",
       status:"Under Maintenance",
       home:"Home", about:"About SAFTA", contact:"Contact Us",
@@ -372,7 +358,6 @@
     },
     ar:{
       navSub:"التحالف السعودي لتقنيات الزراعة والغذاء",
-      eyebrow:"التحالف السعودي لتقنيات الزراعة والغذاء · رؤية 2030",
       desc:"سافتا هو <span class=\"hl\">التحالف الوطني</span> لـ<span class=\"hl\">تقنيات الزراعة والغذاء</span> في المملكة، يربط الجهات الحكومية والمؤسسات البحثية والقطاع الخاص لتسريع الابتكار، وتعزيز الأمن الغذائي، وبناء مستقبل زراعي أكثر استدامة.",
       status:"تحت الصيانة",
       home:"الرئيسية", about:"عن سافتا", contact:"تواصل معنا",
@@ -387,7 +372,6 @@
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
     el('navSub').textContent = s.navSub;
-    el('eyebrowText').textContent = s.eyebrow;
     el('desc').innerHTML = s.desc;
     el('status').textContent = s.status;
     el('menuHome').querySelector('span').textContent = s.home;
