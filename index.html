@@ -103,7 +103,7 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:22px clamp(24px,4vw,44px);
   }
-  .nav-logo{ display:flex; align-items:center; gap:12px; animation:fadeUp .7s ease both; }
+  .nav-logo{ display:flex; align-items:center; gap:12px; animation:fadeUp .7s ease both; text-decoration:none; color:inherit; cursor:pointer; }
   .nav-logo img{ width:36px; height:36px; flex-shrink:0; }
   .nav-word{ display:flex; flex-direction:column; line-height:1.15; }
   .nav-word b{ font-family:var(--font-d); font-weight:700; font-size:17.5px; color:var(--white); }
@@ -112,9 +112,9 @@
 
   .nav-controls{ display:flex; align-items:center; gap:10px; }
   .icon-btn{
-    display:flex; align-items:center; gap:8px;
-    font-family:var(--font-m); font-size:13.5px; letter-spacing:.05em;
-    padding:12px 20px; border-radius:999px;
+    display:flex; align-items:center; justify-content:center;
+    width:42px; height:42px; border-radius:50%; flex-shrink:0;
+    font-family:var(--font-m); font-weight:700; font-size:13.5px; letter-spacing:.02em;
     background:rgba(160,210,190,.07);
     border:1px solid var(--line);
     color:var(--mist);
@@ -123,7 +123,6 @@
     animation:fadeUp .7s ease both;
   }
   .icon-btn:hover{ background:rgba(160,210,190,.12); border-color:rgba(160,210,190,.3); color:var(--white); }
-  .icon-btn svg{ width:15px; height:15px; }
   .menu-btn{
     display:flex; align-items:center; justify-content:center;
     width:42px; height:42px; border-radius:50%; flex-shrink:0;
@@ -138,7 +137,7 @@
   .menu-wrap{ position:relative; }
   .menu-panel{
     position:absolute; top:calc(100% + 12px); right:0;
-    min-width:215px; padding:8px;
+    min-width:265px; padding:10px;
     background:rgba(10,28,24,.92); backdrop-filter:blur(16px);
     border:1px solid var(--line); border-radius:16px;
     box-shadow:0 20px 50px rgba(0,0,0,.35);
@@ -148,13 +147,13 @@
   [dir="rtl"] .menu-panel{ right:auto; left:0; }
   .menu-panel.open{ opacity:1; visibility:visible; transform:translateY(0) scale(1); }
   .menu-panel a{
-    display:flex; align-items:center; gap:10px;
-    padding:11px 14px; border-radius:10px;
-    font-family:var(--font-b); font-size:14px; color:var(--mist);
+    display:flex; align-items:center; gap:13px;
+    padding:14px 16px; border-radius:12px;
+    font-family:var(--font-b); font-size:21px; color:var(--mist);
     text-decoration:none; transition:background .2s, color .2s;
   }
   .menu-panel a:hover{ background:rgba(160,210,190,.09); color:var(--white); }
-  .menu-panel a svg{ width:16px; height:16px; opacity:.75; flex-shrink:0; }
+  .menu-panel a svg{ width:21px; height:21px; opacity:.75; flex-shrink:0; }
   .menu-panel a.active{ color:var(--leaf); }
 
   /* ---------- main stage ---------- */
@@ -251,6 +250,26 @@
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
 
+  /* ---------- mobile: fit one screen, no scroll ---------- */
+  @media (max-width:760px){
+    main{
+      min-height:100dvh;
+      display:flex; align-items:center;
+      padding:84px 0 28px;
+    }
+    .wrap{ padding:0 22px; }
+    .hero{ max-width:100%; }
+    .eyebrow{ font-size:11px; padding:7px 13px; margin-bottom:16px; }
+    .brand-row{ margin-bottom:16px; gap:12px; }
+    .brand-mark{ width:44px; height:44px; }
+    .brand{ font-size:42px; }
+    .desc{ font-size:15px; line-height:1.7; margin-bottom:22px; }
+    [dir="rtl"] .desc{ font-size:16.5px; line-height:1.85; }
+    .status-badge{ margin-top:22px; gap:14px; }
+    .digger{ width:60px; height:60px; }
+    .status{ font-size:21px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     .bg-glow, .bg-pattern, .icon-btn, .menu-btn, .nav-logo, .eyebrow, .brand-row, .brand, .brand-mark::after, .desc, .status-badge, .digger .rig, .digger .dust circle{
       animation:none !important;
@@ -264,17 +283,16 @@
   <img class="bg-pattern" src="assets/pattern-mark.png" alt="" />
 
   <div class="topbar">
-    <div class="nav-logo">
+    <a class="nav-logo" href="index.html">
       <img src="assets/logo-mark.png" alt="SAFTA" />
       <div class="nav-word">
         <b>SAF<span>TA</span></b>
         <small id="navSub">Saudi AgriFood Tech Alliance</small>
       </div>
-    </div>
+    </a>
     <div class="nav-controls">
       <button class="icon-btn" id="langToggle" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span id="langLabel">عربي</span>
+        <span id="langLabel">AR</span>
       </button>
       <div class="menu-wrap">
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
@@ -350,7 +368,7 @@
       desc:"SAFTA is the <span class=\"hl\">Kingdom's national alliance</span> for <span class=\"hl\">agri-food technology</span> — connecting government, research institutions and industry to accelerate innovation, strengthen food security, and build a more sustainable agricultural future.",
       status:"Under Maintenance",
       home:"Home", about:"About SAFTA", contact:"Contact Us",
-      langLabel:"عربي"
+      langLabel:"AR"
     },
     ar:{
       navSub:"التحالف السعودي لتقنيات الزراعة والغذاء",
@@ -358,7 +376,7 @@
       desc:"سافتا هو <span class=\"hl\">التحالف الوطني</span> لـ<span class=\"hl\">تقنيات الزراعة والغذاء</span> في المملكة، يربط الجهات الحكومية والمؤسسات البحثية والقطاع الخاص لتسريع الابتكار، وتعزيز الأمن الغذائي، وبناء مستقبل زراعي أكثر استدامة.",
       status:"تحت الصيانة",
       home:"الرئيسية", about:"عن سافتا", contact:"تواصل معنا",
-      langLabel:"English"
+      langLabel:"EN"
     }
   };
   var html = document.documentElement;
