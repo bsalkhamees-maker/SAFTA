@@ -1,2 +1,4 @@
+# SAFTA — Saudi AgriFood Tech Alliance
+# Pre-launch: indexing is blocked until the public site goes live.
 User-agent: *
 Disallow: /
